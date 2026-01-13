@@ -1,0 +1,100 @@
+!R1 Configuration
+en
+config t
+hostname R1
+ 
+int se2/0
+ip add 192.168.12.1  255.255.255.0
+no sh
+
+int s3/0
+ip add 192.168.14.1 255.255.255.0
+no sh
+
+int fa0/0
+ip add 192.168.1.1 255.255.255.0
+no sh
+
+router ospf 1
+
+int se2/0
+ip ospf 1 area 0
+int se3/0
+ip ospf 1 area 0
+int fa0/0
+ip ospf 1 area 0
+
+————
+
+
+!R2 Configuration
+en
+config t
+hostname R2
+ 
+int se2/0
+ip add 192.168.12.2  255.255.255.0
+no sh
+
+int s3/0
+ip add 192.168.23.1 255.255.255.0
+no sh
+
+
+router ospf 1
+
+int se2/0
+ip ospf 1 area 0
+int se3/0
+ip ospf 1 area 0
+
+——
+!R3 Configuration
+en
+config t
+hostname R3
+ 
+int se2/0
+ip add 192.168.23.2  255.255.255.0
+no sh
+
+int s3/0
+ip add 192.168.34.1 255.255.255.0
+no sh
+
+int fa0/0
+ip add 192.168.2.1 255.255.255.0
+no sh
+
+router ospf 1
+
+int se2/0
+ip ospf 1 area 0
+int se3/0
+ip ospf 1 area 0
+int fa0/0
+ip ospf 1 area 0
+
+
+————
+
+!R4 Configuration
+en
+config t
+hostname R4
+ 
+int se2/0
+ip add 192.168.34.2  255.255.255.0
+no sh
+
+int s3/0
+ip add 192.168.14.1 255.255.255.0
+no sh
+
+
+router ospf 1
+
+int se2/0
+ip ospf 1 area 0
+int se3/0
+ip ospf 1 area 0
